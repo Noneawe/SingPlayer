@@ -1,0 +1,10 @@
+build*/
+*.iso
+*.bin
+*.pak
+*.rgba
+*.bmp
+*.ppm
+.env
+Singstar*/
+PS3_GAME/
