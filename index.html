@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SingPlayer — a native karaoke player for your own SingStar PS2 media</title>
+<meta name="description" content="SingPlayer plays songs directly from original SingStar PS2 discs or ISOs you own: video, lyrics, pitch tracking and scoring. Native C++23, offline, Linux prototype.">
+<style>
+:root{--bg:#0e0b1a;--card:#1a1530;--ink:#f3f0ff;--mute:#a9a2c9;--pink:#ff2bd1;--cyan:#27d3ff;--gold:#ffc83d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#3a1766 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#0b3a5a 0,transparent 55%),var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+a{color:var(--cyan)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;gap:18px;justify-content:flex-end;padding:18px 0;font-size:14px}nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--ink)}
+.hero{padding:56px 0 40px;text-align:center}
+.logo{display:inline-block;font-weight:800;letter-spacing:.5px;font-size:clamp(40px,8vw,84px);line-height:1.05;background:linear-gradient(90deg,var(--cyan),var(--pink) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--mute);font-size:clamp(17px,2.4vw,22px);max-width:720px;margin:14px auto 28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;margin:6px}
+.b1{background:linear-gradient(90deg,var(--pink),#8a3cff);color:#fff}.b2{border:1px solid #5b4f8f;color:var(--ink)}
+.pill{display:inline-block;border:1px solid #5b4f8f;color:var(--gold);border-radius:999px;padding:3px 12px;font-size:13px;margin-bottom:18px}
+h2{font-size:28px;margin:56px 0 8px}.sub{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid #2c2450;border-radius:16px;padding:18px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mute);font-size:15px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.shots figure{margin:0;background:var(--card);border:1px solid #2c2450;border-radius:14px;overflow:hidden}
+.shots img{width:100%;display:block;aspect-ratio:5/4;object-fit:cover}.shots figcaption{padding:8px 12px;font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #2c2450;vertical-align:top}th{color:var(--mute);font-weight:600}
+.ok{color:#5cf2a0}.wip{color:var(--gold)}.no{color:#ff7a7a}
+pre{background:#120e24;border:1px solid #2c2450;border-radius:12px;padding:14px;overflow:auto;font-size:14px}code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.legal{background:var(--card);border-left:4px solid var(--pink);border-radius:8px;padding:14px 18px;color:var(--mute)}
+footer{margin:60px 0 30px;color:var(--mute);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#status">Status</a><a href="#install">Install</a><a href="#legal">Legal</a></nav>
+<header class="hero">
+  <span class="pill">Early prototype · Linux x86_64</span><br>
+  <h1 class="logo">SingPlayer</h1>
+  <p class="tag">A native, offline karaoke player that plays songs <b>straight from the SingStar PS2 discs and ISOs you own</b> — video, lyrics, pitch tracking and scoring, with the game's own menus.</p>
+  <a class="btn b1" href="https://github.com/Noneawe/SingPlayer/releases">Download release</a>
+  <a class="btn b2" href="https://github.com/Noneawe/SingPlayer">Source on GitHub</a>
+</header>
+
+<section id="features">
+  <h2>What it does</h2><p class="sub">Not an emulator, not a ripper — a new engine that understands the disc format.</p>
+  <div class="grid">
+    <div class="card"><h3>Plays directly from media</h3><p>Reads a disc in the drive or an ISO read-only, decodes on demand into RAM. Nothing is ever copied, ripped or cached to disk.</p></div>
+    <div class="card"><h3>Video, lyrics and notes</h3><p>MPEG video and ADPCM audio decoded natively, with timed lyrics and the reference note lanes, including duets.</p></div>
+    <div class="card"><h3>Real pitch scoring</h3><p>YIN pitch tracking with silence rejection and octave handling, deterministic scoring with calibration — independent of frame rate.</p></div>
+    <div class="card"><h3>Two microphones</h3><p>Works with the original wired SingStar USB adapter: red and blue microphones are separate players.</p></div>
+    <div class="card"><h3>The game's own look</h3><p>Menus, fonts and effects are loaded from your disc at run time by a small Lua and SWF engine — nothing is bundled in this project.</p></div>
+    <div class="card"><h3>Careful engineering</h3><p>C++23, bounded parsers for untrusted media, 25 synthetic-fixture tests, ASan/UBSan clean, regression signatures for the UI.</p></div>
+  </div>
+</section>
+
+<section id="screens">
+  <h2>Screenshots</h2><p class="sub">Intentionally blurred — every frame contains the game's own artwork, covers and video. Layout and flow only. Two different editions shown.</p>
+  <div class="shots">
+    <figure><img src="screenshots/sp-modes.jpg" alt="Blurred mode screen"><figcaption>Mode screen</figcaption></figure>
+    <figure><img src="screenshots/sp-songs.jpg" alt="Blurred song carousel"><figcaption>Song carousel with covers</figcaption></figure>
+    <figure><img src="screenshots/sp-hud.jpg" alt="Blurred singing HUD"><figcaption>Singing HUD: note lanes, sung notes, score bar</figcaption></figure>
+    <figure><img src="screenshots/sp-mics.jpg" alt="Blurred microphone assignment"><figcaption>Microphone assignment with live per-channel levels</figcaption></figure>
+    <figure><img src="screenshots/sp-results-duet.jpg" alt="Blurred duet results"><figcaption>Results for two players</figcaption></figure>
+    <figure><img src="screenshots/80s-hud.jpg" alt="Blurred HUD from another edition"><figcaption>Singing HUD, a second edition</figcaption></figure>
+    <figure><img src="screenshots/80s-modes.jpg" alt="Blurred mode screen from another edition"><figcaption>Mode screen, second edition</figcaption></figure>
+    <figure><img src="screenshots/80s-songs.jpg" alt="Blurred song list from another edition"><figcaption>Song list, second edition</figcaption></figure>
+  </div>
+</section>
+
+<section id="status">
+  <h2>Status</h2><p class="sub">Honest about what is and is not verified.</p>
+  <table>
+    <tr><th>Area</th><th>State</th></tr>
+    <tr><td>Read-only disc/ISO access, catalog</td><td class="ok">Working on two PS2 editions</td></tr>
+    <tr><td>Video, audio, lyrics, notes</td><td class="ok">Working (synthetic-singer runs)</td></tr>
+    <tr><td>Pitch tracking and scoring</td><td class="wip">Implemented; real-voice scoring not yet verified</td></tr>
+    <tr><td>Two-microphone adapter</td><td class="ok">Channel mapping observed live</td></tr>
+    <tr><td>Game-style UI (modes, songs, setup, results, HUD)</td><td class="wip">Implemented; layout is my interpretation, not compared with the original</td></tr>
+    <tr><td>PS3 sources</td><td class="no">Frozen (song packs are encrypted; no key acquisition or bypass)</td></tr>
+    <tr><td>Windows, Android, PS4, PS5</td><td class="no">Not started</td></tr>
+  </table>
+</section>
+
+<section id="install">
+  <h2>Install on Ubuntu</h2><p class="sub">Tested on Ubuntu 26.04 LTS x86_64, Wayland.</p>
+<pre><code>sudo apt install libsdl3-0 libavcodec62 libavutil60 zlib1g pipewire pipewire-pulse wireplumber
+tar xzf singplayer-0.1.0-linux-x86_64.tar.gz &amp;&amp; cd singplayer-0.1.0-linux-x86_64
+./karaoke-menu --source /dev/sr0      # or --source /path/to/your/owned.iso</code></pre>
+  <p class="sub">Building from source needs <code>g++ cmake ninja-build pkgconf libsdl3-dev libavcodec-dev libavutil-dev zlib1g-dev</code>. You also need your own SingStar PS2 disc or ISO and, for two players, the original wired SingStar USB adapter.</p>
+</section>
+
+<section id="legal">
+  <h2>Legal</h2>
+  <div class="legal">Plays only media you own, read-only. No ripping, extraction, disc imaging or persistent cache — those features do not exist and will not be added. No DRM bypass. No game code, executables, screenshots or other copyrighted assets are shipped. “SingStar” is a trademark of its owner; this project is independent and unaffiliated. Licensed under the <b>GNU AGPL v3.0</b>.</div>
+</section>
+<footer>SingPlayer · AGPL-3.0 · early prototype</footer>
+</div>
+</body>
+</html>
